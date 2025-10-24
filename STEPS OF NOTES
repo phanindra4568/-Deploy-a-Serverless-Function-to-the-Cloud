@@ -1,0 +1,73 @@
+Step 1 — Create a Lambda Function
+
+1️⃣ Go to AWS Console → Search Lambda
+2️⃣ Click Create Function
+3️⃣ Choose:
+
+Author from scratch
+
+Name: helloFunction
+
+Runtime: Python 3.12 (or Node.js if preferred)
+4️⃣ Click Create Function
+
+Step 2 — Add Source Code
+
+Replace default code with:
+
+✅ Python Version
+
+def lambda_handler(event, context):
+    return {
+        "statusCode": 200,
+        "body": "Hello from my first Lambda!"
+    }
+
+
+✅ Node.js Version (if preferred)
+
+exports.handler = async (event) => {
+  return {
+    statusCode: 200,
+    body: JSON.stringify({ message: "Hello from my first Lambda!", event })
+  };
+};
+
+
+Click Deploy ✅
+
+Step 3 — Add an HTTP Trigger
+
+1️⃣ Under Triggers, click Add Trigger
+2️⃣ Select API Gateway
+3️⃣ Choose:
+
+REST API
+
+Open security (for testing only 👈)
+
+4️⃣ Save — you will get a Public Endpoint URL 🎯
+
+Example:
+
+https://abc123xyz.execute-api.us-east-1.amazonaws.com/default/helloFunction
+
+✅ Step 4 — Test the Function
+
+Open browser with query parameter:
+
+...?name=Phanindra
+
+
+Expected Output ✅
+
+Hello, Phanindra! Welcome to AWS Lambda!
+
+
+✅ Take a Screenshot for Submission 📸
+
+🔒 Step 5 — Cleanup (Important)
+
+Delete API → Delete Lambda function
+(to avoid paying later)
+
